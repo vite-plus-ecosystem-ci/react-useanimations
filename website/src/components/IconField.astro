@@ -15,23 +15,21 @@ const { icons } = Astro.props;
   aria-hidden="true"
   class="icon-field relative grid touch-pan-y grid-cols-[repeat(auto-fill,minmax(64px,1fr))] gap-2 p-3 sm:gap-3 sm:p-4"
 >
-  {
-    icons.map((icon) => (
-      <div
-        data-cell={icon.id}
-        title={icon.title}
-        class="field-cell relative flex aspect-square items-center justify-center rounded-2xl"
-      >
-        {/* Own element ids: the same icons are prerendered again in the icon browser below. */}
-        <span
-          data-slot
-          data-useanimations=""
-          class="block size-7 sm:size-8"
-          set:html={icon.firstFrame.replaceAll('__uas_', '__uaf_')}
-        />
-      </div>
-    ))
-  }
+  {icons.map((icon) => (
+    <div
+      data-cell={icon.id}
+      title={icon.title}
+      class="field-cell relative flex aspect-square items-center justify-center rounded-2xl"
+    >
+      {/* Own element ids: the same icons are prerendered again in the icon browser below. */}
+      <span
+        data-slot
+        data-useanimations=""
+        class="block size-7 sm:size-8"
+        set:html={icon.firstFrame.replaceAll('__uas_', '__uaf_')}
+      />
+    </div>
+  ))}
 </div>
 
 <script>
@@ -59,7 +57,10 @@ const { icons } = Astro.props;
       const origin = field.getBoundingClientRect();
       cells.forEach((cell, index) => {
         const box = cell.getBoundingClientRect();
-        setTimeout(() => play(index), 250 + Math.hypot(box.left - origin.left, box.top - origin.top) * 1.1);
+        setTimeout(
+          () => play(index),
+          250 + Math.hypot(box.left - origin.left, box.top - origin.top) * 1.1
+        );
       });
     };
 
@@ -70,7 +71,9 @@ const { icons } = Astro.props;
       field.style.setProperty('--my', `${event.clientY - box.top}px`);
       // Touch pointers stay captured by the first cell, so find the cell under the finger.
       if (event.pointerType === 'touch') {
-        const cell = document.elementFromPoint(event.clientX, event.clientY)?.closest('[data-cell]');
+        const cell = document
+          .elementFromPoint(event.clientX, event.clientY)
+          ?.closest('[data-cell]');
         const index = cell ? cells.indexOf(cell as HTMLElement) : -1;
         if (index >= 0) play(index);
       }
@@ -87,20 +90,21 @@ const { icons } = Astro.props;
     }).observe(field);
 
     setInterval(() => {
-      if (visible && !pointerInside && !document.hidden) play(Math.floor(Math.random() * cells.length));
+      if (visible && !pointerInside && !document.hidden)
+        play(Math.floor(Math.random() * cells.length));
     }, 900);
 
-    void Promise.all(cells.map((cell) => loadIconData(cell.dataset.cell!).catch(() => undefined))).then(
-      (data) => {
-        data.forEach((animationData, index) => {
-          if (!animationData) return;
-          const slot = cells[index].querySelector<HTMLElement>('[data-slot]')!;
-          // The player draws the same first frame as the prerendered SVG it replaces.
-          slot.replaceChildren();
-          players[index] = loadAnimation({ container: slot, animationData });
-        });
-        wave();
-      }
-    );
+    void Promise.all(
+      cells.map((cell) => loadIconData(cell.dataset.cell!).catch(() => undefined))
+    ).then((data) => {
+      data.forEach((animationData, index) => {
+        if (!animationData) return;
+        const slot = cells[index].querySelector<HTMLElement>('[data-slot]')!;
+        // The player draws the same first frame as the prerendered SVG it replaces.
+        slot.replaceChildren();
+        players[index] = loadAnimation({ container: slot, animationData });
+      });
+      wave();
+    });
   }
 </script>

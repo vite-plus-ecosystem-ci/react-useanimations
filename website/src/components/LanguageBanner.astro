@@ -25,10 +25,19 @@ const offers = BUILT.filter((l) => l !== locale && alternates[l.hreflang]).map((
   class="fixed inset-x-3 bottom-3 z-50 mx-auto flex max-w-xl flex-wrap items-center gap-x-4 gap-y-2 rounded-2xl border border-line bg-surface/95 px-4 py-3 text-sm shadow-xl backdrop-blur sm:inset-x-auto sm:right-5 sm:bottom-5"
 >
   <p data-text class="min-w-0 flex-1 text-fg"></p>
-  <a data-action class="rounded-full bg-fg px-3.5 py-1.5 font-medium text-bg hover:opacity-85" data-track="language-banner"></a>
-  <button data-dismiss type="button" class="inline-flex rounded-full p-1.5 text-muted hover:text-fg">
+  <a
+    data-action
+    class="rounded-full bg-fg px-3.5 py-1.5 font-medium text-bg hover:opacity-85"
+    data-track="language-banner"
+  ></a>
+  <button
+    data-dismiss
+    type="button"
+    class="inline-flex rounded-full p-1.5 text-muted hover:text-fg"
+  >
     <!-- A plus that turns into an X when the banner shows. -->
-    <ControlIcon client:idle icon="plusToX" on="screen" /><span data-dismiss-label class="sr-only"></span>
+    <ControlIcon client:idle icon="plusToX" on="screen" />
+    <span data-dismiss-label class="sr-only"></span>
   </button>
   <script type="application/json" data-offers set:html={JSON.stringify(offers)} />
 </div>
