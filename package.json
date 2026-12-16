@@ -51,8 +51,8 @@
     "react": "^19.3.0",
     "react-dom": "^19.3.0",
     "semver": "^7.7.3",
-    "vite": "npm:@voidzero-dev/vite-plus-core@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91",
-    "vite-plus": "0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91",
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f",
+    "vite-plus": "0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f",
     "vitest": "5.1.2"
   },
   "peerDependencies": {
@@ -62,7 +62,7 @@
     "node": "^22.18.0 || >=24.11.0"
   },
   "overrides": {
-    "vite": "npm:@voidzero-dev/vite-plus-core@0.0.0-commit.4593ae4099ec3a3aa0f39a8dfe61b0aac0322f91",
+    "vite": "npm:@voidzero-dev/vite-plus-core@0.0.0-commit.660affa53ce654d80433532ab9db25b11ada150f",
     "vitest": "5.1.2"
   }
 }
