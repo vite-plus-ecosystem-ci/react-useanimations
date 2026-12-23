@@ -145,26 +145,52 @@ const jsonLd = {
   <div class="mx-auto max-w-6xl px-5 pt-10 sm:px-8">
     <nav aria-label="Breadcrumb" class="text-sm text-muted">
       <ol class="flex flex-wrap items-center">
-        <li><a href="/icons" class="hover:text-fg">Icons</a></li>
-        <li class="flex items-center" data-icon-trigger><ControlIcon client:idle icon="chevronRight" size={14} className="mx-1 text-subtle" /><a href={categoryHref} class="hover:text-fg">{icon.category}</a></li>
-        <li class="flex items-center"><ControlIcon client:idle icon="chevronRight" size={14} className="mx-1 text-subtle" /><span class="text-fg" aria-current="page">{icon.title}</span></li>
+        <li>
+          <a href="/icons" class="hover:text-fg">
+            Icons
+          </a>
+        </li>
+        <li class="flex items-center" data-icon-trigger>
+          <ControlIcon client:idle icon="chevronRight" size={14} className="mx-1 text-subtle" />
+          <a href={categoryHref} class="hover:text-fg">
+            {icon.category}
+          </a>
+        </li>
+        <li class="flex items-center">
+          <ControlIcon client:idle icon="chevronRight" size={14} className="mx-1 text-subtle" />
+          <span class="text-fg" aria-current="page">
+            {icon.title}
+          </span>
+        </li>
       </ol>
     </nav>
 
     <div class="mt-8 grid gap-10 lg:grid-cols-[minmax(0,26rem)_1fr]">
       <div>
-        <IconPreview client:load lottie={icon.lottie} interaction={icon.interaction} title={icon.title} />
+        <IconPreview
+          client:load
+          lottie={icon.lottie}
+          interaction={icon.interaction}
+          title={icon.title}
+        />
         <dl class="mt-8 grid grid-cols-2 gap-x-6 gap-y-4 rounded-3xl border border-line p-6 text-sm">
-          {
-            facts.map(({ label, value, href }) => (
-              <div>
-                <dt class="text-subtle">{label}</dt>
-                <dd class="mt-0.5 text-fg">
-                  {href ? <a href={href} class="underline decoration-line-strong underline-offset-4 hover:decoration-fg">{value}</a> : value}
-                </dd>
-              </div>
-            ))
-          }
+          {facts.map(({ label, value, href }) => (
+            <div>
+              <dt class="text-subtle">{label}</dt>
+              <dd class="mt-0.5 text-fg">
+                {href ? (
+                  <a
+                    href={href}
+                    class="underline decoration-line-strong underline-offset-4 hover:decoration-fg"
+                  >
+                    {value}
+                  </a>
+                ) : (
+                  value
+                )}
+              </dd>
+            </div>
+          ))}
         </dl>
       </div>
 
@@ -172,25 +198,23 @@ const jsonLd = {
         <h1 class="text-4xl font-semibold tracking-tight sm:text-5xl">{icon.title}</h1>
         <p class="mt-2 text-lg text-subtle">Animated {icon.title.toLowerCase()} icon</p>
         <p class="mt-4 max-w-xl text-lg text-muted">{iconIntro(icon, { aka: false })}</p>
-        {
-          aka.length > 0 && (
-            <div class="mt-6 flex flex-wrap items-center gap-2 text-sm">
-              <span class="text-subtle">Also known as</span>
-              {aka.map((term) => (
-                <span class="rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">{term}</span>
-              ))}
-            </div>
-          )
-        }
-        {
-          tags.length > 0 && (
-            <div class="mt-3 flex flex-wrap gap-2">
-              {tags.map((keyword) => (
-                <span class="rounded-full border border-line px-3 py-1 text-xs text-subtle">{keyword}</span>
-              ))}
-            </div>
-          )
-        }
+        {aka.length > 0 && (
+          <div class="mt-6 flex flex-wrap items-center gap-2 text-sm">
+            <span class="text-subtle">Also known as</span>
+            {aka.map((term) => (
+              <span class="rounded-full bg-surface-2 px-3 py-1 text-xs text-muted">{term}</span>
+            ))}
+          </div>
+        )}
+        {tags.length > 0 && (
+          <div class="mt-3 flex flex-wrap gap-2">
+            {tags.map((keyword) => (
+              <span class="rounded-full border border-line px-3 py-1 text-xs text-subtle">
+                {keyword}
+              </span>
+            ))}
+          </div>
+        )}
 
         <div class="mt-8 flex flex-wrap gap-2">
           <a
@@ -200,8 +224,10 @@ const jsonLd = {
             data-track-icon={icon.id}
             data-track-format="zip"
             class="inline-flex items-center gap-2 rounded-full bg-fg px-5 py-2.5 text-sm font-medium text-bg hover:opacity-85"
-            ><ControlIcon client:idle icon="download" />Download ZIP</a
           >
+            <ControlIcon client:idle icon="download" />
+            Download ZIP
+          </a>
           <a
             href={`/icons/${icon.id}.json`}
             download
@@ -209,29 +235,41 @@ const jsonLd = {
             data-track-icon={icon.id}
             data-track-format="json"
             class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm hover:bg-surface-2"
-            ><ControlIcon client:idle icon="download" />Lottie JSON</a
           >
-          {
-            states.map((state) => (
-              <a
-                href={`/icons/${icon.id}/${state}.svg`}
-                download
-                data-track="download"
-                data-track-icon={icon.id}
-                data-track-format="svg"
-                data-track-file={`${state}.svg`}
-                class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm hover:bg-surface-2"
-              >
-                <ControlIcon client:idle icon="download" />
-                {states.length > 1 ? `${state}.svg` : 'SVG'}
-              </a>
-            ))
-          }
+            <ControlIcon client:idle icon="download" />
+            Lottie JSON
+          </a>
+          {states.map((state) => (
+            <a
+              href={`/icons/${icon.id}/${state}.svg`}
+              download
+              data-track="download"
+              data-track-icon={icon.id}
+              data-track-format="svg"
+              data-track-file={`${state}.svg`}
+              class="inline-flex items-center gap-2 rounded-full border border-line-strong px-5 py-2.5 text-sm hover:bg-surface-2"
+            >
+              <ControlIcon client:idle icon="download" />
+              {states.length > 1 ? `${state}.svg` : 'SVG'}
+            </a>
+          ))}
         </div>
         <p class="mt-3 text-sm text-subtle">
-          Free under the <a class="underline underline-offset-4 hover:text-fg" href="/licencing-and-terms">MIT license</a> ·{' '}
-          <a class="underline underline-offset-4 hover:text-fg" href={`/icons/${icon.id}.md`}>Markdown version</a> ·{' '}
-          <a class="underline underline-offset-4 hover:text-fg" href="/documentation#files--iconsjson">About the files</a>
+          Free under the{' '}
+          <a class="underline underline-offset-4 hover:text-fg" href="/licencing-and-terms">
+            MIT license
+          </a>{' '}
+          ·{' '}
+          <a class="underline underline-offset-4 hover:text-fg" href={`/icons/${icon.id}.md`}>
+            Markdown version
+          </a>{' '}
+          ·{' '}
+          <a
+            class="underline underline-offset-4 hover:text-fg"
+            href="/documentation#files--iconsjson"
+          >
+            About the files
+          </a>
         </p>
 
         <h2 class="mt-12 text-lg font-semibold">Use it</h2>
@@ -239,122 +277,124 @@ const jsonLd = {
           <IconUsageTabs icon={icon} />
         </div>
 
-        {
-          states.length > 0 && (
-            <>
-              <h2 class="mt-10 text-lg font-semibold">Static SVG</h2>
-              <div class="mt-3 flex flex-wrap gap-3">
-                {states.map((state) => (
-                  <figure class="flex flex-col items-center gap-2 rounded-2xl border border-line p-4">
-                    <img
-                      src={`/icons/${icon.id}/${state}.svg`}
-                      alt={`${icon.title} icon, ${state} state`}
-                      width="40"
-                      height="40"
-                      loading="lazy"
-                      class="size-10 dark:invert"
-                    />
-                    <figcaption class="font-mono text-xs text-subtle">{state}.svg</figcaption>
-                  </figure>
-                ))}
-              </div>
-            </>
-          )
-        }
+        {states.length > 0 && (
+          <>
+            <h2 class="mt-10 text-lg font-semibold">Static SVG</h2>
+            <div class="mt-3 flex flex-wrap gap-3">
+              {states.map((state) => (
+                <figure class="flex flex-col items-center gap-2 rounded-2xl border border-line p-4">
+                  <img
+                    src={`/icons/${icon.id}/${state}.svg`}
+                    alt={`${icon.title} icon, ${state} state`}
+                    width="40"
+                    height="40"
+                    loading="lazy"
+                    class="size-10 dark:invert"
+                  />
+                  <figcaption class="font-mono text-xs text-subtle">{state}.svg</figcaption>
+                </figure>
+              ))}
+            </div>
+          </>
+        )}
       </div>
     </div>
 
-    {
-      family.length > 0 && (
-        <section class="mt-20" aria-labelledby="versions-title">
-          <h2 id="versions-title" class="text-lg font-semibold">
-            Other versions
-          </h2>
-          <ul class="mt-4 grid gap-3 sm:grid-cols-2">
-            {family.map((other) => (
-              <li>
-                <a
-                  href={`/icons/${other.id}`}
-                  class="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong"
-                >
-                  <IconStill icon={other} class="size-10 shrink-0 text-fg" />
-                  <span>
-                    <span class="block text-sm font-medium text-fg">{other.title}</span>
-                    <span class="mt-0.5 block text-sm text-muted">{variantNote(icon, other)}</span>
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
+    {family.length > 0 && (
+      <section class="mt-20" aria-labelledby="versions-title">
+        <h2 id="versions-title" class="text-lg font-semibold">
+          Other versions
+        </h2>
+        <ul class="mt-4 grid gap-3 sm:grid-cols-2">
+          {family.map((other) => (
+            <li>
+              <a
+                href={`/icons/${other.id}`}
+                class="flex items-center gap-4 rounded-2xl border border-line bg-surface p-4 transition hover:border-line-strong"
+              >
+                <IconStill icon={other} class="size-10 shrink-0 text-fg" />
+                <span>
+                  <span class="block text-sm font-medium text-fg">{other.title}</span>
+                  <span class="mt-0.5 block text-sm text-muted">{variantNote(icon, other)}</span>
+                </span>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
 
     <section class="mt-20 max-w-3xl" aria-labelledby="faq-title">
-      <h2 id="faq-title" class="text-lg font-semibold">Questions about the {icon.title} icon</h2>
+      <h2 id="faq-title" class="text-lg font-semibold">
+        Questions about the {icon.title} icon
+      </h2>
       <div class="mt-4 divide-y divide-line border-y border-line">
-        {
-          faq.map(({ question, answer }) => (
-            <details class="group py-4">
-              <summary class="flex cursor-pointer list-none items-center gap-2 font-medium text-fg [&::-webkit-details-marker]:hidden">
-                <ControlIcon client:idle icon="plusToX" on="open" className="shrink-0 text-subtle" />
-                {question}
-              </summary>
-              <p class="mt-2 pl-6 text-sm text-muted">{answer}</p>
-            </details>
-          ))
-        }
+        {faq.map(({ question, answer }) => (
+          <details class="group py-4">
+            <summary class="flex cursor-pointer list-none items-center gap-2 font-medium text-fg [&::-webkit-details-marker]:hidden">
+              <ControlIcon client:idle icon="plusToX" on="open" className="shrink-0 text-subtle" />
+              {question}
+            </summary>
+            <p class="mt-2 pl-6 text-sm text-muted">{answer}</p>
+          </details>
+        ))}
       </div>
     </section>
 
-    {
-      related.length > 0 && (
-        <section class="mt-20" aria-labelledby="related-title">
-          <div class="flex flex-wrap items-baseline justify-between gap-4">
-            <h2 id="related-title" class="text-lg font-semibold">
-              Related icons
-            </h2>
-            <a href={categoryHref} class="inline-flex items-center gap-1 text-sm text-muted hover:text-fg">
-              All {icon.category.toLowerCase()} icons
-              <ControlIcon client:idle icon="arrowRight" size={14} />
-            </a>
-          </div>
-          <ul class="mt-4 grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-3">
-            {related.map((other) => (
-              <li>
-                <a
-                  href={`/icons/${other.id}`}
-                  class="flex aspect-[1/1.08] flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-surface text-[13px] text-muted transition hover:border-line-strong hover:text-fg"
-                >
-                  <IconStill icon={other} class="size-10 text-fg" />
-                  {other.title}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )
-    }
-
-    <nav aria-label="Other icons" class="mt-16 flex justify-between gap-4 border-t border-line pt-6 text-sm">
-      {
-        previous ? (
-          <a href={`/icons/${previous.id}`} class="inline-flex items-center gap-1 text-muted hover:text-fg">
-            <ControlIcon client:idle icon="arrowLeft" size={14} />
-            {previous.title}
-          </a>
-        ) : (
-          <span />
-        )
-      }
-      {
-        next && (
-          <a href={`/icons/${next.id}`} class="inline-flex items-center gap-1 text-muted hover:text-fg">
-            {next.title}
+    {related.length > 0 && (
+      <section class="mt-20" aria-labelledby="related-title">
+        <div class="flex flex-wrap items-baseline justify-between gap-4">
+          <h2 id="related-title" class="text-lg font-semibold">
+            Related icons
+          </h2>
+          <a
+            href={categoryHref}
+            class="inline-flex items-center gap-1 text-sm text-muted hover:text-fg"
+          >
+            All {icon.category.toLowerCase()} icons
             <ControlIcon client:idle icon="arrowRight" size={14} />
           </a>
-        )
-      }
+        </div>
+        <ul class="mt-4 grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-3">
+          {related.map((other) => (
+            <li>
+              <a
+                href={`/icons/${other.id}`}
+                class="flex aspect-[1/1.08] flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-surface text-[13px] text-muted transition hover:border-line-strong hover:text-fg"
+              >
+                <IconStill icon={other} class="size-10 text-fg" />
+                {other.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+
+    <nav
+      aria-label="Other icons"
+      class="mt-16 flex justify-between gap-4 border-t border-line pt-6 text-sm"
+    >
+      {previous ? (
+        <a
+          href={`/icons/${previous.id}`}
+          class="inline-flex items-center gap-1 text-muted hover:text-fg"
+        >
+          <ControlIcon client:idle icon="arrowLeft" size={14} />
+          {previous.title}
+        </a>
+      ) : (
+        <span />
+      )}
+      {next && (
+        <a
+          href={`/icons/${next.id}`}
+          class="inline-flex items-center gap-1 text-muted hover:text-fg"
+        >
+          {next.title}
+          <ControlIcon client:idle icon="arrowRight" size={14} />
+        </a>
+      )}
     </nav>
   </div>
 </Layout>

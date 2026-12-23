@@ -20,7 +20,13 @@ const license = readFileSync(join(import.meta.env.REPO_DIR, 'LICENSE'), 'utf8');
 const jsonLd = {
   '@context': 'https://schema.org',
   '@graph': [
-    { '@type': 'WebPage', name: m.name, url: `${SITE}${href(path)}`, inLanguage: locale.hreflang, license: mit },
+    {
+      '@type': 'WebPage',
+      name: m.name,
+      url: `${SITE}${href(path)}`,
+      inLanguage: locale.hreflang,
+      license: mit,
+    },
     {
       '@type': 'BreadcrumbList',
       itemListElement: [
@@ -30,17 +36,36 @@ const jsonLd = {
     },
   ],
 };
-const markdown = locale.prefix ? [] : [{ rel: 'alternate', type: 'text/markdown', href: '/licencing-and-terms.md', title: 'Licencing & Terms (Markdown)' }];
+const markdown = locale.prefix
+  ? []
+  : [
+      {
+        rel: 'alternate',
+        type: 'text/markdown',
+        href: '/licencing-and-terms.md',
+        title: 'Licencing & Terms (Markdown)',
+      },
+    ];
 ---
 
-<Layout title={m.title} description={m.description} path={href(path)} locale={locale} alternates={alternatesOf(path)} jsonLd={jsonLd} head={markdown}>
+<Layout
+  title={m.title}
+  description={m.description}
+  path={href(path)}
+  locale={locale}
+  alternates={alternatesOf(path)}
+  jsonLd={jsonLd}
+  head={markdown}
+>
   <article class="prose mx-auto max-w-3xl px-5 pt-16 sm:px-8">
     <p class="mb-2 text-sm font-medium text-accent">{m.name}</p>
     <h1>{m.heading}</h1>
     <p class="text-lg" set:html={m.introHtml(mit)} />
     <h2>{m.canDo}</h2>
     <ul>
-      {m.canDoItemsHtml.map((item) => <li set:html={item} />)}
+      {m.canDoItemsHtml.map((item) => (
+        <li set:html={item} />
+      ))}
     </ul>
     <h2>{m.attribution}</h2>
     <p>{m.attributionText}</p>
@@ -49,6 +74,9 @@ const markdown = locale.prefix ? [] : [{ rel: 'alternate', type: 'text/markdown'
     <p>{m.noWarrantyText}</p>
     <h2>{m.licenseText}</h2>
     {locale.prefix && <p>{m.bindingNote}</p>}
-    <pre class="whitespace-pre-wrap" lang={locale.prefix ? 'en' : undefined}><code>{license}</code></pre>
+    <pre
+      class="whitespace-pre-wrap"
+      lang={locale.prefix ? 'en' : undefined}
+    ><code>{license}</code></pre>
   </article>
 </Layout>

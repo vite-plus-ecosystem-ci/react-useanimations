@@ -25,19 +25,19 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
     <a href={localize('/', locale)} class="shrink-0 rounded-lg" aria-label={m.homeLabel}>
       <Logo />
     </a>
-    <span class="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[11px] text-muted sm:inline">v3</span>
+    <span class="hidden rounded-full border border-line px-2 py-0.5 font-mono text-[11px] text-muted sm:inline">
+      v3
+    </span>
     <nav aria-label={m.mainNav} class="ml-4 hidden items-center gap-1 md:flex">
-      {
-        items.map((item) => (
-          <a
-            href={item.href}
-            aria-current={path === item.href ? 'page' : undefined}
-            class="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-fg aria-[current=page]:text-fg"
-          >
-            {item.label}
-          </a>
-        ))
-      }
+      {items.map((item) => (
+        <a
+          href={item.href}
+          aria-current={path === item.href ? 'page' : undefined}
+          class="rounded-lg px-3 py-2 text-sm text-muted transition-colors hover:bg-surface-2 hover:text-fg aria-[current=page]:text-fg"
+        >
+          {item.label}
+        </a>
+      ))}
     </nav>
     <div class="ml-auto flex items-center gap-1.5">
       <LanguageSwitcher locale={locale} alternates={alternates} />
@@ -46,8 +46,9 @@ const path = Astro.url.pathname.replace(/\/$/, '') || '/';
       <a
         href={localize('/#icons', locale)}
         class="ml-1.5 hidden rounded-full bg-fg px-4 py-2 text-sm font-medium text-bg transition hover:opacity-85 sm:inline-flex"
-        >{m.browseIcons}</a
       >
+        {m.browseIcons}
+      </a>
       <MobileMenu client:idle items={items} strings={islands.mobileMenu} />
     </div>
   </div>

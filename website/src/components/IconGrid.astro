@@ -17,18 +17,16 @@ const lang = locale === EN ? undefined : 'en';
 ---
 
 <ul class:list={['grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-3', className]}>
-  {
-    icons.map((icon) => (
-      <li>
-        <a
-          href={`/icons/${icon.id}`}
-          hreflang={lang}
-          class="flex aspect-[1/1.08] flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-surface px-2 text-center text-[13px] text-muted transition hover:border-line-strong hover:text-fg"
-        >
-          <IconStill icon={icon} class="size-10 text-fg" />
-          {lang ? <span lang={lang}>{icon.title}</span> : icon.title}
-        </a>
-      </li>
-    ))
-  }
+  {icons.map((icon) => (
+    <li>
+      <a
+        href={`/icons/${icon.id}`}
+        hreflang={lang}
+        class="flex aspect-[1/1.08] flex-col items-center justify-center gap-3 rounded-2xl border border-line bg-surface px-2 text-center text-[13px] text-muted transition hover:border-line-strong hover:text-fg"
+      >
+        <IconStill icon={icon} class="size-10 text-fg" />
+        {lang ? <span lang={lang}>{icon.title}</span> : icon.title}
+      </a>
+    </li>
+  ))}
 </ul>
